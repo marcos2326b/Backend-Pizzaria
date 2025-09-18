@@ -19,7 +19,9 @@ class CreateProductController {
       throw new Error("erro no uploado da foto");
     } else {
      
-      const file:UploadedFile = req.files['file']
+      const files = req.files['file'];
+      const file: UploadedFile = Array.isArray(files) ? files[0] : files;
+
 
       const resultFile:UploadApiResponse = await new Promise((resolve,reject)=>{
           cloudinary.uploader.upload_stream({},function(error,result){
